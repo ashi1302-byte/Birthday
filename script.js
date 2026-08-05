@@ -1,207 +1,239 @@
-// Secret Password Setup
-const SECRET_PASS = "2008";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! 🎂✨</title>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-// Check Password Function
-function checkPassword() {
-    const input = document.getElementById("passInput").value;
-    if (input === SECRET_PASS) {
-        document.getElementById("lock-screen").style.display = "none";
-        document.getElementById("main-content").style.display = "block";
-        
-        // Auto play music on unlock
-        const music = document.getElementById("bgMusic");
-        if (music) {
-            music.play().catch(e => console.log("Audio play blocked by browser:", e));
-            document.getElementById("visualizer").classList.add("active");
-        }
-    } else {
-        alert("Incorrect Password! Hint: Year 😉");
-    }
-}
+  <!-- Background Audio (Default or Naadanaiyan) -->
+  <audio id="bgMusic" loop>
+    <source src="birthday_song.mp3" type="audio/mpeg">
+  </audio>
 
-// Background Music Toggle
-function toggleMusic() {
-    const music = document.getElementById("bgMusic");
-    const visualizer = document.getElementById("visualizer");
-    
-    if (music.paused) {
-        music.play();
-        visualizer.classList.add("active");
-    } else {
-        music.pause();
-        visualizer.classList.remove("active");
-    }
-}
+  <!-- Top Controls with Music Beats Indicator -->
+  <div class="top-controls">
+    <div class="music-visualizer" id="visualizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+    <button class="icon-btn" onclick="toggleMusic()" id="musicBtn" title="Play/Pause Music">🎵</button>
+  </div>
 
-// Theme Toggle (Dark / Light)
-function toggleTheme() {
-    document.body.classList.toggle("dark-theme");
-}
+  <div id="hearts-container"></div>
 
-// Countdown Timer for August 6th
-function updateCountdown() {
-    const now = new Date();
-    let targetYear = now.getFullYear();
-    
-    // Target Date: August 6
-    let targetDate = new Date(targetYear, 7, 6, 0, 0, 0); // Month is 0-indexed (7 = August)
-    
-    if (now > targetDate) {
-        targetDate = new Date(targetYear + 1, 7, 6, 0, 0, 0);
-    }
-    
-    const diff = targetDate - now;
-    
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-    
-    if (document.getElementById("days")) {
-        document.getElementById("days").innerText = String(days).padStart(2, '0');
-        document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-        document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-        document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-    }
-}
-setInterval(updateCountdown, 1000);
-updateCountdown();
+  <!-- PASSWORD LOCK SCREEN -->
+  <div id="lock-screen">
+    <div class="lock-box">
+      <h2>Secret Birthday Gift 🔐✨</h2>
+      <p>Enter the secret password to unlock your surprise!</p>
+      <input type="password" id="passInput" class="pass-input" placeholder="Enter password here..." />
+      <br>
+      <button class="btn-unlock" onclick="checkPassword()">Unlock Birthday World 🎉</button>
+    </div>
+  </div>
 
-// Slideshow Functionality
-let slideIndex = 0;
-showSlides(slideIndex);
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
 
-function moveSlide(n) {
-    showSlides(slideIndex += n);
-}
+    <header>
+      <h1>Happy Birthday! ✨ 🎉</h1>
+      <p class="subtitle">To the most special girl who brings magic into every moment!</p>
+    </header>
 
-function currentSlide(n) {
-    showSlides(slideIndex = n);
-}
+    <!-- Countdown Timer (Fixed for August 6) -->
+    <div class="countdown-card">
+      <h3>⏰ Countdown To 6th August Celebration 🎈</h3>
+      <div id="countdownTimer" class="timer-grid">
+        <div class="time-box"><span id="days">00</span><p>Days</p></div>
+        <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+        <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
+        <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
+      </div>
+    </div>
 
-function showSlides(n) {
-    let slides = document.getElementsByClassName("slide");
-    let dots = document.getElementsByClassName("dot");
-    if (!slides.length) return;
-    
-    if (n >= slides.length) { slideIndex = 0; }
-    if (n < 0) { slideIndex = slides.length - 1; }
-    
-    for (let i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";
-    }
-    for (let i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active", "");
-    }
-    
-    slides[slideIndex].style.display = "block";
-    if (dots[slideIndex]) {
-        dots[slideIndex].className += " active";
-    }
-}
+    <!-- SPECIAL FEATURE: Dedicated Song Vibe ("Naadanaiyan") -->
+    <div class="quick-surprise-card" style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06);">
+      <h3 style="color: var(--accent); margin-bottom: 8px; font-size: 1.1rem;">🎶 Birthday Special Track: Naadanaiyan</h3>
+      <p style="font-size: 0.9rem; color: #666; font-style: italic; margin-bottom: 12px;">"Chhoti chhoti baatein, chhoti chhoti yaadein... Teri yeh naadanaiyaan, dil ko lubhaati hain..." 🌸</p>
+      <button class="surprise-btn alt-btn" style="font-size: 0.95rem; padding: 10px 22px;" onclick="generateSurprise()">✨ Tap for an Instant Cute Smile/Quote!</button>
+      <div id="surpriseQuoteBox" class="quote-box">"You are capable of amazing things!" 🌟</div>
+    </div>
 
-// Lightbox Modal Function
-function openLightbox(imgSrc, captionText) {
-    const modal = document.getElementById("lightboxModal");
-    const modalImg = document.getElementById("modalImg");
-    const caption = document.getElementById("modalCaption");
-    
-    modal.style.display = "flex";
-    modalImg.src = imgSrc;
-    caption.innerText = captionText;
-}
+    <!-- Interactive Image Slideshow (Full Aspect Ratio Fixed) -->
+    <h2 class="section-title">Memories Slideshow 🎞️</h2>
+    <div class="slideshow-container">
+      <div class="slide fade" onclick="openLightbox('photo1.jpg', 'The Brightest Smile! 😄')">
+        <div class="img-wrapper">
+          <img src="photo1.jpg" alt="Memory 1">
+        </div>
+        <div class="slide-caption">The Brightest Smile! 😄 (Tap to zoom)</div>
+      </div>
+      <div class="slide fade" onclick="openLightbox('photo2.jpg', 'Unforgettable Moments 🌟')">
+        <div class="img-wrapper">
+          <img src="photo2.jpg" alt="Memory 2">
+        </div>
+        <div class="slide-caption">Unforgettable Moments 🌟 (Tap to zoom)</div>
+      </div>
+      <div class="slide fade" onclick="openLightbox('photo3.jpg', 'Pure Joy & Laughs ✨')">
+        <div class="img-wrapper">
+          <img src="photo3.jpg" alt="Memory 3">
+        </div>
+        <div class="slide-caption">Pure Joy & Laughs ✨ (Tap to zoom)</div>
+      </div>
+      <div class="slide fade" onclick="openLightbox('photo4.jpg', 'Always Shining Bright 💖')">
+        <div class="img-wrapper">
+          <img src="photo4.jpg" alt="Memory 4">
+        </div>
+        <div class="slide-caption">Always Shining Bright 💖 (Tap to zoom)</div>
+      </div>
 
-function closeLightbox() {
-    document.getElementById("lightboxModal").style.display = "none";
-}
+      <!-- Controls -->
+      <a class="prev" onclick="moveSlide(-1)">&#10094;</a>
+      <a class="next" onclick="moveSlide(1)">&#10095;</a>
 
-// Quick Surprise Quotes Generator
-const quotes = [
-    "Aapki smile sabse pyaari hai! ✨",
-    "Stay shining and keep rockin'! 🌟",
-    "May all your dreams come true this year! 🎈",
-    "Never stop being as awesome as you are! 💖",
-    "You bring so much joy to everyone around! 🌸"
-];
+      <!-- Dots -->
+      <div class="dots-container">
+        <span class="dot" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+      </div>
+    </div>
 
-function generateSurprise() {
-    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-    const quoteBox = document.getElementById("surpriseQuoteBox");
-    quoteBox.innerText = `"${randomQuote}"`;
-    quoteBox.style.display = "block";
-}
+    <!-- Interactive Cake -->
+    <div class="cake-container" onclick="blowCandle()">
+      <div class="flame" id="candleFlame">🔥</div>
+      <div class="cake">🎂</div>
+      <div class="cake-instruction" id="cakeText">Tap the flame to blow out the candle & make a wish! 🕯️</div>
+    </div>
 
-// Candle Blow Feature
-function blowCandle() {
-    const flame = document.getElementById("candleFlame");
-    const cakeText = document.getElementById("cakeText");
-    
-    flame.style.display = "none";
-    cakeText.innerText = "✨ Wish granted! Happy Birthday! 🎉🎈";
-}
+    <!-- Special Birthday Shayari Card -->
+    <div class="envelope-card" style="border-style: solid; background: #fff5f7;">
+      <h3 style="color: var(--accent); margin-bottom: 12px; font-size: 1.2rem;">📜 A Little Poem For You ✨</h3>
+      <p style="font-size: 1rem; line-height: 1.8; color: #444; font-style: italic;">
+        "Khwahishon se bhari ho zindagi aapki,<br>
+        Har lamha mehekta rahe muskaan se aapki.<br>
+        Rahe sadaa barkaraar yeh chamak chehre ki,<br>
+        Saal-girah mubarak ho sabse pyaari dost ko hamari!" 💖
+      </p>
+    </div>
 
-// Envelope Wish Reveal
-function revealWish() {
-    const msg = document.getElementById("secretMessage");
-    msg.style.display = msg.style.display === "block" ? "none" : "block";
-}
+    <!-- Envelope Wish -->
+    <div class="envelope-card">
+      <button class="surprise-btn" id="wishBtn" onclick="revealWish()">💌 Click for a Heartfelt Note!</button>
+      <div class="secret-message" id="secretMessage">
+        <p>Aapki presence aur smile sach me pure magic hai! May this new year bring you endless happiness, beautiful success, and all the magical moments you truly deserve. Keep spreading positivity everywhere. Happy Birthday! 🌟💖</p>
+      </div>
+    </div>
 
-// Points Reveal
-function revealPoints() {
-    const grid = document.getElementById("pointsGrid");
-    grid.style.display = grid.style.display === "grid" ? "none" : "grid";
-}
+    <!-- Wish Jar -->
+    <div class="wish-jar-card">
+      <h3>🏺 Drop a Birthday Wish in the Jar</h3>
+      <div class="wish-input-box">
+        <input type="text" id="userWishInput" placeholder="Write a short wish or note..." />
+        <button onclick="addWishToJar()">Drop Wish ✨</button>
+      </div>
+      <div id="wishJarDisplay" class="wishes-display"></div>
+    </div>
 
-// Wish Jar Functionality
-function addWishToJar() {
-    const input = document.getElementById("userWishInput");
-    const display = document.getElementById("wishJarDisplay");
-    
-    if (input.value.trim() !== "") {
-        const newWish = document.createElement("div");
-        newWish.className = "wish-item";
-        newWish.innerText = "✨ " + input.value;
-        display.appendChild(newWish);
-        input.value = "";
-    }
-}
+    <!-- Memory Timeline -->
+    <h2 class="section-title">Memory Journey ⏳✨</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-title">Chapter 1: Where It All Started 🌟</div>
+          <p>Wo pehli baar baat hona aur ek doosre ko samjhna... nostalgia at its finest!</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-title">Chapter 2: Endless Jokes & Late Talks 💬</div>
+          <p>Uncountable funny moments, late night conversations, aur crazy banter jo din bana deti hain.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-title">Today: Celebrating YOU! 🥳</div>
+          <p>Another awesome year of bringing unmatched energy, sweetness, and laughter to everyone!</p>
+        </div>
+      </div>
+    </div>
 
-// Scratch Canvas Implementation
-window.onload = function() {
-    const canvas = document.getElementById("scratchCanvas");
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext("2d");
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    
-    ctx.fillStyle = "#ccc";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-    ctx.font = "16px Arial";
-    ctx.fillStyle = "#333";
-    ctx.textAlign = "center";
-    ctx.fillText("Scratch Here! ✨", canvas.width / 2, canvas.height / 2);
-    
-    let isDrawing = false;
-    
-    function scratch(e) {
-        if (!isDrawing) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = (e.clientX || e.touches[0].clientX) - rect.left;
-        const y = (e.clientY || e.touches[0].clientY) - rect.top;
-        
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(x, y, 15, 0, Math.PI * 2);
-        ctx.fill();
-    }
-    
-    canvas.addEventListener("mousedown", () => isDrawing = true);
-    canvas.addEventListener("mouseup", () => isDrawing = false);
-    canvas.addEventListener("mousemove", scratch);
-    
-    canvas.addEventListener("touchstart", () => isDrawing = true);
-    canvas.addEventListener("touchend", () => isDrawing = false);
-    canvas.addEventListener("touchmove", scratch);
-};
+    <!-- Gallery Grid (Photos Full View Fix) -->
+    <h2 class="section-title">Special Moments 📸</h2>
+    <div class="gallery">
+      <div class="photo-card" style="--rotation: -3deg;" onclick="openLightbox('photo1.jpg', 'The Brightest Smile! 😄')">
+        <div class="card-img-wrapper">
+          <img src="photo1.jpg" alt="Memory 1" />
+        </div>
+        <div class="caption">The Brightest Smile! 😄</div>
+      </div>
+      <div class="photo-card" style="--rotation: 2deg;" onclick="openLightbox('photo2.jpg', 'Unforgettable Times 🌟')">
+        <div class="card-img-wrapper">
+          <img src="photo2.jpg" alt="Memory 2" />
+        </div>
+        <div class="caption">Unforgettable Times 🌟</div>
+      </div>
+      <div class="photo-card" style="--rotation: -2deg;" onclick="openLightbox('photo3.jpg', 'Pure Happiness ✨')">
+        <div class="card-img-wrapper">
+          <img src="photo3.jpg" alt="Memory 3" />
+        </div>
+        <div class="caption">Pure Happiness ✨</div>
+      </div>
+      <div class="photo-card" style="--rotation: 4deg;" onclick="openLightbox('photo4.jpg', 'Always Glowing! 💖')">
+        <div class="card-img-wrapper">
+          <img src="photo4.jpg" alt="Memory 4" />
+        </div>
+        <div class="caption">Always Glowing! 💖</div>
+      </div>
+    </div>
+
+    <!-- Scratch Card -->
+    <div class="scratch-container">
+      <h3>Scratch to Unlock a Special Gift! 🎟️✨</h3>
+      <div class="scratch-card">
+        <div class="scratch-content">
+          <span>🎁 SPECIAL SURPRISE COUPON 🎁</span>
+          <span style="font-size: 0.9rem; margin-top: 5px; color: #555;">Redeemable for 1 Special Birthday Treat / Coffee! ☕🍦</span>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Awesome Points Grid -->
+    <div class="points-section">
+      <button class="surprise-btn" id="pointsBtn" onclick="revealPoints()">🌟 Click to Reveal Why You're The Best!</button>
+      <div class="points-grid" id="pointsGrid">
+        <div class="point-card"><span>✨</span><p>You have the most contagious and genuine smile!</p></div>
+        <div class="point-card"><span>💖</span><p>Your kindness makes everyone feel valued.</p></div>
+        <div class="point-card"><span>🌟</span><p>You bring pure positivity wherever you go.</p></div>
+        <div class="point-card"><span>🌸</span><p>You are strong, independent, and super inspiring.</p></div>
+        <div class="point-card"><span>🌺</span><p>Your humor can instantly brighten even dull days.</p></div>
+        <div class="point-card"><span>🎁</span><p>You are wonderfully unique & absolute best!</p></div>
+        <div class="point-card"><span>⚡</span><p>Your energy is vibrant and pure gold.</p></div>
+        <div class="point-card"><span>👑</span><p>You handle everything with grace.</p></div>
+        <div class="point-card"><span>🎨</span><p>You make every single memory ten times better.</p></div>
+        <div class="point-card"><span>💌</span><p>You are a true gem of a human being.</p></div>
+        <div class="point-card"><span>🚀</span><p>Your potential is limitless—keep shining!</p></div>
+        <div class="point-card"><span>🎈</span><p>Simply put: You are just unbeatable!</p></div>
+      </div>
+    </div>
+
+    <footer>Made with extra care & heart 💖</footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightboxModal" onclick="closeLightbox()">
+    <img id="modalImg" src="" alt="Popup Photo" />
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
